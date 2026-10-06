@@ -1,0 +1,35 @@
+# Virtual environment
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+# IDE settings
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+
+# Large dataset files
+live_dataset/phiusil_raw.csv
+live_dataset/phiusil_clean.csv
+live_dataset/v2_training_data.csv
+
+
+# VS Code temporary files
+tempCodeRunnerFile.py
+
+
+

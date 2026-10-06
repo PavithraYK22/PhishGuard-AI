@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>PhishGuard-AI</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #0f172a, #1e3a8a, #312e81);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        color: #1e293b;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 700px;
+        background: rgba(255, 255, 255, 0.97);
+        padding: 45px;
+        border-radius: 24px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+        text-align: center;
+    }
+
+    .shield {
+        width: 75px;
+        height: 75px;
+        margin: 0 auto 15px;
+        background: linear-gradient(135deg, #2563eb, #7c3aed);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 38px;
+        box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+    }
+
+    h1 {
+        font-size: 36px;
+        color: #0f172a;
+        margin-bottom: 8px;
+    }
+
+    .developer {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .subtitle {
+        color: #475569;
+        font-size: 16px;
+        margin-bottom: 30px;
+    }
+
+    .url-form {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 25px;
+    }
+
+    input {
+        flex: 1;
+        padding: 16px;
+        border: 2px solid #cbd5e1;
+        border-radius: 12px;
+        font-size: 15px;
+        outline: none;
+        transition: 0.3s;
+    }
+
+    input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+
+    button {
+        padding: 16px 24px;
+        border: none;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #2563eb, #4f46e5);
+        color: white;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+    }
+
+    .result {
+        margin-top: 25px;
+        padding: 28px;
+        border-radius: 18px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        text-align: left;
+    }
+
+    .result-title {
+        text-align: center;
+        margin-bottom: 8px;
+        font-size: 27px;
+    }
+
+    .risk {
+        text-align: center;
+        font-weight: bold;
+        margin-bottom: 25px;
+        font-size: 15px;
+    }
+
+    .safe {
+        color: #16a34a;
+    }
+
+    .danger {
+        color: #dc2626;
+    }
+
+    .probability {
+        margin: 18px 0;
+    }
+
+    .probability-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        font-size: 14px;
+        font-weight: bold;
+    }
+
+    .bar {
+        width: 100%;
+        height: 12px;
+        background: #e2e8f0;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .phishing-bar {
+        height: 100%;
+        background: #ef4444;
+        border-radius: 20px;
+    }
+
+    .legitimate-bar {
+        height: 100%;
+        background: #22c55e;
+        border-radius: 20px;
+    }
+
+    .info {
+        margin-top: 25px;
+        padding: 15px;
+        border-radius: 12px;
+        background: #eff6ff;
+        color: #1e40af;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .footer {
+        margin-top: 25px;
+        font-size: 13px;
+        color: #94a3b8;
+        line-height: 1.8;
+    }
+
+    .footer span {
+        font-weight: bold;
+        color: #64748b;
+    }
+
+    @media (max-width: 600px) {
+        .container {
+            padding: 30px 20px;
+        }
+
+        .url-form {
+            flex-direction: column;
+        }
+
+        button {
+            width: 100%;
+        }
+
+        h1 {
+            font-size: 30px;
+        }
+    }
+</style>
+```
+
+</head>
+
+<body>
+
+```
+<div class="container">
+
+    <div class="shield">
+        🛡️
+    </div>
+
+    <h1>
+        PhishGuard-AI
+    </h1>
+
+    <p class="developer">
+        Developed by Pavithra YK
+    </p>
+
+    <p class="subtitle">
+        AI-powered phishing website detection
+    </p>
+
+    <form class="url-form" method="POST">
+
+        <input
+            type="text"
+            name="url"
+            placeholder="Enter website URL..."
+            required
+        >
+
+        <button type="submit">
+            🔍 Check URL
+        </button>
+
+    </form>
+
+    {% if result %}
+
+    <div class="result">
+
+        <h2 class="result-title {% if result == 'Phishing Website' %}danger{% else %}safe{% endif %}">
+
+            {% if result == "Phishing Website" %}
+                🚨 Phishing Website
+            {% elif result == "Legitimate Website" %}
+                ✅ Legitimate Website
+            {% else %}
+                ⚠️ Unable to Analyze
+            {% endif %}
+
+        </h2>
+
+        {% if result == "Phishing Website" %}
+
+        <div class="risk danger">
+            HIGH RISK — Suspicious website detected
+        </div>
+
+        {% elif result == "Legitimate Website" %}
+
+        <div class="risk safe">
+            LOW RISK — Website appears legitimate
+        </div>
+
+        {% endif %}
+
+        {% if phishing_probability is not none %}
+
+        <div class="probability">
+
+            <div class="probability-header">
+                <span>🔴 Phishing Probability</span>
+
+                <span>
+                    {{ "%.2f"|format(phishing_probability * 100) }}%
+                </span>
+            </div>
+
+            <div class="bar">
+                <div
+                    class="phishing-bar"
+                    data-width="{{ phishing_probability * 100 }}">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="probability">
+
+            <div class="probability-header">
+                <span>🟢 Legitimate Probability</span>
+
+                <span>
+                    {{ "%.2f"|format(legitimate_probability * 100) }}%
+                </span>
+            </div>
+
+            <div class="bar">
+                <div
+                    class="legitimate-bar"
+                    data-width="{{ legitimate_probability * 100 }}">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="info">
+            🤖 The prediction is generated using a Random Forest
+            machine-learning model based on URL and webpage security
+            features.
+        </div>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+    <div class="footer">
+
+        Powered by Machine Learning • PhishGuard-AI
+
+        <br>
+
+        <span>Developed by Pavithra YK</span>
+
+    </div>
+
+</div>
+
+<script>
+    document.querySelectorAll("[data-width]").forEach(function (bar) {
+        bar.style.width = bar.getAttribute("data-width") + "%";
+    });
+</script>
+```
+
+</body>
+
+</html>
