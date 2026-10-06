@@ -4043,19 +4043,50 @@
 
         if (urlInput) {
 
-            urlInput.addEventListener(
-                "input",
+    urlInput.addEventListener(
+        "input",
+        function () {
+
+            this.value =
+                this.value.trimStart();
+
+        }
+    );
+
+}
+
+
+/* ---------------------------------------------------------
+   Show analysis result after scanning
+--------------------------------------------------------- */
+
+window.addEventListener(
+    "load",
+    function () {
+
+        var resultCard =
+            document.querySelector(".result-card");
+
+        if (resultCard) {
+
+            setTimeout(
                 function () {
 
-                    this.value =
-                        this.value.trimStart();
+                    resultCard.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
 
-                }
+                },
+                300
             );
 
         }
 
-    </script>
+    }
+);
+
+</script>
 
 
 </body>
