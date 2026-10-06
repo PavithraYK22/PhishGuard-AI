@@ -270,3 +270,22 @@ http://127.0.0.1:5000
 
 Enter a website URL and click **Check URL** to receive the prediction.
 
+## References
+
+1. Prasad, A., & Chandra, S. (2024). PhiUSIIL: A diverse security profile empowered phishing URL detection framework based on similarity index and incremental learning. Computers & Security, 136, 103545.  
+   https://doi.org/10.1016/j.cose.2023.103545
+
+2. Aljofey, A., Jiang, Q., Rasool, A., et al. (2022). An effective detection approach for phishing websites using URL and HTML features. Scientific Reports, 12, 8842.  
+   https://doi.org/10.1038/s41598-022-10841-5
+
+3. Sahingoz, O. K., Buber, E., Demir, O., & Diri, B. (2019). Machine learning based phishing detection from URLs. Expert Systems with Applications, 117, 345–357.  
+   https://doi.org/10.1016/j.eswa.2018.09.029
+
+4. Lundberg, S. M., & Lee, S.-I. (2017). A Unified Approach to Interpreting Model Predictions. Advances in Neural Information Processing Systems 30.  
+   https://arxiv.org/abs/1705.07874
+
+5. Kehkashan, T., Abdelhaq, M., Al-Shamayleh, A. S., et al. (2025). Explainable phishing website detection for secure and sustainable cyber infrastructure. Scientific Reports, 15, 41751.  
+   https://doi.org/10.1038/s41598-025-27984-w
+
+6. UCI Machine Learning Repository. PhiUSIIL Phishing URL (Website) Dataset.  
+   https://archive.ics.uci.edu/dataset/967/phiusil-phishing-url-dataset
